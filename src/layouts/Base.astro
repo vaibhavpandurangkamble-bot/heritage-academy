@@ -1,0 +1,69 @@
+---
+import '../styles/global.css';
+const { title, description = 'Education, research, extension, vlog and blog platform.' } = Astro.props;
+const path = Astro.url.pathname;
+const links = [
+  ['/', 'Home'], ['/education/', 'Education'], ['/research/', 'Research'],
+  ['/extension/', 'Extension'], ['/vlog/', 'Vlog'], ['/blog/', 'Blog'],
+];
+const canonical = new URL(path, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | Heritage Academy</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'EducationalOrganization',
+    name: 'Heritage Academy', url: Astro.site?.toString(),
+  })} />
+</head>
+<body>
+  <div class="topbar">✦ Welcome to Heritage Academy — Learning • Research • Outreach ✦</div>
+  <header>
+    <div class="container head-row">
+      <a class="logo" href="/">Heritage<span>Academy</span></a>
+      <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+      <nav id="nav" aria-label="Main navigation">
+        {links.map(([href, label]) => (
+          <a href={href} class={(href === '/' ? path === '/' : path.startsWith(href)) ? 'active' : ''}>{label}</a>
+        ))}
+      </nav>
+      <form class="search-form" action="/search/" method="get">
+        <input type="search" name="q" placeholder="Search everything…" aria-label="Search" />
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+    </div>
+  </header>
+
+  <main><slot /></main>
+
+  <div class="news">
+    <div class="container">
+      <h3 style="color:#fff;margin-bottom:10px">Subscribe to our Newsletter</h3>
+      <p>Newsletter signup will be connected in the final part.</p>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="fcols">
+        <div><h4>Heritage Academy</h4><p>A classic home for learning, research and community service.</p></div>
+        <div><h4>Explore</h4><a href="/education/">Education</a><a href="/research/">Research</a><a href="/extension/">Extension</a></div>
+        <div><h4>Media</h4><a href="/vlog/">Vlog</a><a href="/blog/">Blog</a></div>
+        <div><h4>Contact</h4><p>info@example.com</p></div>
+      </div>
+      <div class="copy">© {new Date().getFullYear()} Heritage Academy. All rights reserved.</div>
+    </div>
+  </footer>
+</body>
+</html>
