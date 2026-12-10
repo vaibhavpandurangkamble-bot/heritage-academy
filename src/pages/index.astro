@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+const sections = [
+  ['/education/', '📚', 'Education', 'Courses & tutorials', 'var(--edu)'],
+  ['/research/', '🔬', 'Research', 'Papers & studies', 'var(--res)'],
+  ['/extension/', '🌾', 'Extension', 'Workshops & outreach', 'var(--ext)'],
+  ['/vlog/', '🎬', 'Vlog', 'Video series', 'var(--vlog)'],
+  ['/blog/', '✍️', 'Blog', 'Articles & insights', 'var(--blog)'],
+];
+---
+<Base title="Home" description="Courses, research, extension programs, videos and articles in one place.">
+  <section class="hero">
+    <div class="container">
+      <h1>Knowledge. Discovery. Community.</h1>
+      <p>One timeless platform for courses, scholarly research, community extension, video lessons and thoughtful writing.</p>
+      <a class="btn" href="/education/">Start Learning</a>
+    </div>
+  </section>
+  <div class="container">
+    <div class="tiles">
+      {sections.map(([href, icon, name, sub, color]) => (
+        <a class="tile" href={href} style={`--c:${color}`}>
+          <div class="ic">{icon}</div><h3>{name}</h3><p>{sub}</p>
+        </a>
+      ))}
+    </div>
+    <div class="title"><h2>Latest Across the Platform</h2><div class="rule"></div>
+      <p>Latest content will appear here once we add the sections.</p></div>
+  </div>
+</Base>
